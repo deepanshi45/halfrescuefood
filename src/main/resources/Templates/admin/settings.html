@@ -27,21 +27,40 @@
   <div th:if="${error}" class="p-3 bg-red-100 text-red-700 rounded-lg mb-4" th:text="${error}">Error occurred.</div>
 
   <div class="space-y-4 pt-4">
-    <h3 class="text-xl font-semibold text-gray-700 flex items-center gap-2"><i class="bi bi-info-circle"></i> Profile Details (Static)</h3>
+    <h3 class="text-xl font-semibold text-gray-700 flex items-center gap-2"><i class="bi bi-info-circle"></i> Profile Details</h3>
 
-    <div class="bg-gray-50 p-4 rounded-lg">
-      <p class="text-sm font-medium text-gray-600">Organization Name</p>
-      <p class="text-lg font-semibold text-food-dark">Hotel Sunshine (Placeholder)</p>
-    </div>
+    <div th:if="${admin != null}">
+      <div class="bg-gray-50 p-4 rounded-lg mb-4">
+        <p class="text-sm font-medium text-gray-600">Full Name</p>
+        <p class="text-lg font-semibold text-food-dark" th:text="${admin.name}">Full Name</p>
+      </div>
 
-    <div class="bg-gray-50 p-4 rounded-lg">
-      <p class="text-sm font-medium text-gray-600">Email (Login ID)</p>
-      <p class="text-lg font-semibold text-food-dark">admin@hotel.com (Placeholder)</p>
-    </div>
+      <div class="bg-gray-50 p-4 rounded-lg mb-4">
+        <p class="text-sm font-medium text-gray-600">Username</p>
+        <p class="text-lg font-semibold text-food-dark" th:text="${admin.username}">Username</p>
+      </div>
 
-    <div class="bg-gray-50 p-4 rounded-lg">
-      <p class="text-sm font-medium text-gray-600">Phone</p>
-      <p class="text-lg font-semibold text-food-dark">9988776655 (Placeholder)</p>
+      <div class="bg-gray-50 p-4 rounded-lg mb-4">
+        <p class="text-sm font-medium text-gray-600">Email (Login ID)</p>
+        <p class="text-lg font-semibold text-food-dark" th:text="${admin.email}">Email</p>
+      </div>
+
+      <div class="bg-gray-50 p-4 rounded-lg mb-4">
+        <p class="text-sm font-medium text-gray-600">Phone</p>
+        <p class="text-lg font-semibold text-food-dark"
+           th:text="${admin.phone != null and !admin.phone.isEmpty()} ? ${admin.phone} : 'Not provided'">Phone</p>
+      </div>
+
+      <div class="bg-gray-50 p-4 rounded-lg mb-4">
+        <p class="text-sm font-medium text-gray-600">Address</p>
+        <p class="text-lg font-semibold text-food-dark"
+           th:text="${admin.address != null and !admin.address.isEmpty()} ? ${admin.address} : 'Not provided'">Address</p>
+      </div>
+
+      <div class="bg-gray-50 p-4 rounded-lg">
+        <p class="text-sm font-medium text-gray-600">Admin Level</p>
+        <p class="text-lg font-semibold text-food-dark" th:text="${admin.adminRole}">Admin Level</p>
+      </div>
     </div>
 
     <div class="pt-4">

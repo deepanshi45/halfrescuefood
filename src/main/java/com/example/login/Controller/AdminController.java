@@ -1,9 +1,11 @@
 package com.example.login.Controller;
 
 import com.example.login.dto.FoodDTO;
+import com.example.login.model.Admin;
 import com.example.login.model.Claim;
 import com.example.login.model.FoodStatus;
 import com.example.login.model.Fooditem;
+import com.example.login.service.AdminService;
 import com.example.login.service.ClaimService;
 import com.example.login.service.DashboardService;
 import com.example.login.service.FileStorageException;
@@ -34,15 +36,17 @@ public class AdminController {
     private final FileStorageService fileStorageService;
     private final ClaimService claimService;
     private final DashboardService dashboardService;
+    private final AdminService adminService;
 
     public AdminController(FoodService foodService, UserService userService,
                            FileStorageService fileStorageService, ClaimService claimService,
-                           DashboardService dashboardService) {
+                           DashboardService dashboardService, AdminService adminService) {
         this.foodService = foodService;
         this.userService = userService;
         this.fileStorageService = fileStorageService;
         this.claimService = claimService;
         this.dashboardService = dashboardService;
+        this.adminService = adminService;
     }
 
     private Long getCurrentUserId() {
@@ -61,9 +65,13 @@ public class AdminController {
     }
 
     @GetMapping("/explore")
-    public String reviewFoodListings(Model model) {
-        List<Fooditem> foods = foodService.getAllFoodItems(null, null);
+    public String reviewFoodListings(@RequestParam(value = "keyword", required = false) String keyword,
+                                     @RequestParam(value = "category", required = false) String category,
+                                     Model model) {
+        List<Fooditem> foods = foodService.searchAllFood(keyword, category);
         model.addAttribute("foods", foods);
+        model.addAttribute("keyword", keyword);
+        model.addAttribute("category", category);
 
         // For each claimed item, resolve its pending Claim so the template can
         // show who claimed it and the claim's current status alongside Accept/Decline.
@@ -96,6 +104,15 @@ public class AdminController {
 
     @GetMapping("/settings")
     public String adminSettings(Model model) {
+        Long adminId = getCurrentUserId();
+        if (adminId != null) {
+            try {
+                Admin admin = adminService.getAdminPanel(adminId);
+                model.addAttribute("admin", admin);
+            } catch (RuntimeException e) {
+                model.addAttribute("error", "Could not load your profile: " + e.getMessage());
+            }
+        }
         return "admin/settings";
     }
 

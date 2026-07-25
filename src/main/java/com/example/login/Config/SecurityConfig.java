@@ -35,6 +35,7 @@ public class SecurityConfig {
                                 "/", "/role-select",
                                 "/user/login", "/user/register",
                                 "/admin/login", "/admin/register",
+                                "/forgot-password", "/reset-password",
                                 "/css/**", "/js/**", "/images/**", "/fragments/**"
                         ).permitAll() // Public Access
 

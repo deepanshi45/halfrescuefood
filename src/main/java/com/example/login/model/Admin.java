@@ -1,3 +1,4 @@
+
 //package com.example.login.model;
 //
 //import jakarta.persistence.*;
@@ -162,6 +163,9 @@ public class Admin {
     @Column(nullable=false, unique=true) private String email;
     @Column(nullable=false) private String password; // hashed
 
+    private String phone;
+    private String address;
+
     @Column(nullable=false)
     private String role = "ROLE_ADMIN";
 
@@ -190,4 +194,6 @@ public class Admin {
     public String getPassword() { return password; } public void setPassword(String password) { this.password = password; }
     public String getRole() { return role; } public void setRole(String role) { this.role = role; }
     public String getAdminRole() { return adminRole; } public void setAdminRole(String adminRole) { this.adminRole = adminRole; }
+    public String getPhone() { return phone; } public void setPhone(String phone) { this.phone = phone; }
+    public String getAddress() { return address; } public void setAddress(String address) { this.address = address; }
 }

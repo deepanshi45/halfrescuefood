@@ -156,6 +156,23 @@ public class FoodService {
         return foodRepository.searchAvailableFood(FoodStatus.AVAILABLE, LocalDate.now(), normalizedKeyword, category);
     }
 
+    // --- 🔹 Admin explore page search (by food name and/or category, all statuses) ---
+    public List<Fooditem> searchAllFood(String keyword, String categoryName) {
+        String normalizedKeyword = (keyword != null && !keyword.isBlank()) ? keyword.trim() : null;
+
+        FoodCategory category = null;
+        if (categoryName != null && !categoryName.isBlank()) {
+            try {
+                category = FoodCategory.valueOf(categoryName.trim().toUpperCase());
+            } catch (IllegalArgumentException e) {
+                // Unknown/invalid category value: ignore the filter rather than failing the search
+                category = null;
+            }
+        }
+
+        return foodRepository.searchAllFood(normalizedKeyword, category);
+    }
+
     // --- 🔹 Count by status ---
     public Long countByStatus(FoodStatus status) {
         return foodRepository.countByStatus(status);

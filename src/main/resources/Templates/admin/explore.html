@@ -24,10 +24,19 @@
 <main class="container mx-auto mt-8 p-6 bg-white rounded-lg shadow-xl">
     <h2 class="text-3xl font-bold text-food-dark mb-6 border-b pb-2">Active Food Items</h2>
 
-    <form th:action="@{/admin/explore/search}" method="get" class="mb-6 p-4 border rounded-lg bg-gray-50">
+    <form th:action="@{/admin/explore}" method="get" class="mb-6 p-4 border rounded-lg bg-gray-50">
         <div class="flex space-x-4">
-            <input type="text" name="query" placeholder="Search by item, donor, or location..."
+            <input type="text" name="keyword" th:value="${keyword}" placeholder="Search by food name..."
                    class="flex-grow px-4 py-2 border rounded-lg focus:ring-food-green focus:border-food-green">
+            <select name="category" class="px-4 py-2 border rounded-lg focus:ring-food-green focus:border-food-green">
+                <option value="" th:selected="${category == null or category.isEmpty()}">All Categories</option>
+                <option value="FRUITS" th:selected="${category == 'FRUITS'}">Fruits</option>
+                <option value="VEGETABLES" th:selected="${category == 'VEGETABLES'}">Vegetables</option>
+                <option value="DAIRY" th:selected="${category == 'DAIRY'}">Dairy</option>
+                <option value="BAKERY" th:selected="${category == 'BAKERY'}">Bakery</option>
+                <option value="MEAT" th:selected="${category == 'MEAT'}">Meat</option>
+                <option value="OTHER" th:selected="${category == 'OTHER'}">Other</option>
+            </select>
             <button type="submit" class="bg-food-green text-white px-4 py-2 rounded-lg hover:bg-green-600 transition">Search</button>
         </div>
     </form>
@@ -110,13 +119,25 @@
             </tr>
 
             <tr th:if="${#lists.isEmpty(foods)}">
-                <td colspan="7" class="px-6 py-4 text-center text-gray-500">No active food listings found.</td>
+                <td colspan="7" class="px-6 py-4 text-center text-gray-500">
+                    <span th:if="${(keyword != null and !keyword.isEmpty()) or (category != null and !category.isEmpty())}">
+                        No results found. Try a different food name or category.
+                    </span>
+                    <span th:unless="${(keyword != null and !keyword.isEmpty()) or (category != null and !category.isEmpty())}">
+                        No active food listings found.
+                    </span>
+                </td>
             </tr>
             </tbody>
         </table>
 
         <div th:if="${foods == null or foods.isEmpty()}" class="p-4 bg-yellow-100 text-yellow-700 rounded-lg text-center">
-            No active food listings found.
+            <span th:if="${(keyword != null and !keyword.isEmpty()) or (category != null and !category.isEmpty())}">
+                No results found. Try a different food name or category.
+            </span>
+            <span th:unless="${(keyword != null and !keyword.isEmpty()) or (category != null and !category.isEmpty())}">
+                No active food listings found.
+            </span>
         </div>
     </div>
 </main>

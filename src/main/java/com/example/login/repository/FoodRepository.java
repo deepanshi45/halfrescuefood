@@ -59,6 +59,20 @@ public interface FoodRepository extends JpaRepository<Fooditem, Long> {
             @Param("category") FoodCategory category
     );
 
+    // --- 🔹 Admin "Available Food Items" page search (by food name and/or category) ---
+    // Unlike searchAvailableFood, this deliberately does NOT filter by status/expiry,
+    // since the admin needs to see items in every state (AVAILABLE/CLAIMED/DONATED/EXPIRED).
+    @Query("""
+        SELECT f FROM Fooditem f
+        WHERE (:keyword IS NULL OR LOWER(f.title) LIKE LOWER(CONCAT('%', :keyword, '%')))
+          AND (:category IS NULL OR f.category = :category)
+        ORDER BY f.createdAt DESC
+    """)
+    List<Fooditem> searchAllFood(
+            @Param("keyword") String keyword,
+            @Param("category") FoodCategory category
+    );
+
     // --- 🔹 Analytics & Statistics ---
     @Query("SELECT COUNT(f) FROM Fooditem f")
     Long getTotalFoodItems();
